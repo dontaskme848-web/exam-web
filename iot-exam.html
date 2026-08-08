@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT Practice Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0c1712;
+    --bg-raised: #101d17;
+    --board: #142a20;
+    --trace: #c9863f;
+    --trace-dim: #6b5334;
+    --mint: #7fe0b5;
+    --mint-dim: rgba(127,224,181,0.15);
+    --red: #e0616b;
+    --red-dim: rgba(224,97,107,0.15);
+    --text: #eef2ec;
+    --text-dim: #9fb0a5;
+    --text-faint: #5d7266;
+    --line: #24382c;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(201,134,63,0.06), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(127,224,181,0.05), transparent 45%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+  }
+  /* faint circuit grid */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.25;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{position:relative; z-index:1; max-width:900px; margin:0 auto; padding:0 20px 120px;}
+
+  /* HERO */
+  header.hero{
+    padding:64px 0 40px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--trace);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--trace);
+    display:inline-block;
+  }
+  h1{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:clamp(28px, 5vw, 44px);
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  h1 .amp{color:var(--trace);}
+  .sub{color:var(--text-dim); max-width:56ch; font-size:15.5px; margin:0 0 28px;}
+  .meta-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-dim);
+    border:1px solid var(--line);
+    background:var(--bg-raised);
+    padding:6px 12px;
+    border-radius:3px;
+  }
+  .chip b{color:var(--mint); font-weight:600;}
+
+  /* PROGRESS TRACE — signature element */
+  .trace-nav{
+    position:sticky; top:0;
+    z-index:10;
+    background:rgba(12,23,18,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    padding:14px 0;
+    margin-bottom:0;
+  }
+  .trace-track{
+    display:flex; align-items:center; gap:0;
+    max-width:900px; margin:0 auto; padding:0 20px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .trace-track::-webkit-scrollbar{display:none;}
+  .trace-node{
+    flex:0 0 auto;
+    display:flex; align-items:center;
+    cursor:pointer;
+    background:none; border:none;
+    font-family:var(--mono);
+    color:var(--text-faint);
+  }
+  .trace-dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--trace-dim);
+    border:2px solid var(--trace-dim);
+    transition:all .25s ease;
+    flex:0 0 auto;
+  }
+  .trace-dot.done{background:var(--trace); border-color:var(--trace); box-shadow:0 0 8px rgba(201,134,63,0.6);}
+  .trace-label{font-size:11px; padding:0 10px; white-space:nowrap; transition:color .2s;}
+  .trace-node:hover .trace-label, .trace-node:hover .trace-dot{color:var(--trace); border-color:var(--trace);}
+  .trace-line{
+    width:36px; height:1px;
+    background:var(--trace-dim);
+    flex:0 0 auto;
+  }
+  .trace-line.done{background:var(--trace);}
+
+  /* SECTIONS */
+  section.block{padding:56px 0; border-bottom:1px solid var(--line);}
+  section.block:last-of-type{border-bottom:none;}
+  .block-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px;}
+  .block-tag{
+    font-family:var(--mono); font-size:12px; color:var(--trace);
+    border:1px solid var(--trace-dim); padding:2px 8px; border-radius:3px;
+  }
+  h2{font-family:var(--mono); font-size:22px; margin:0; font-weight:600;}
+  .block-sub{color:var(--text-faint); font-size:13.5px; margin:6px 0 32px;}
+
+  .q{
+    background:var(--board);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px 24px;
+    margin-bottom:16px;
+    position:relative;
+  }
+  .q::before{
+    content:"";
+    position:absolute; left:-1px; top:16px; bottom:16px; width:2px;
+    background:var(--line);
+    border-radius:2px;
+    transition:background .2s;
+  }
+  .q.answered::before{background:var(--mint);}
+  .q.wrong::before{background:var(--red);}
+  .qnum{font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-bottom:8px;}
+  .qtext{font-size:15.5px; margin-bottom:16px; color:var(--text);}
+  .qtext code, pre code{font-family:var(--mono); font-size:13.5px;}
+  pre{
+    background:#0a140f; border:1px solid var(--line); border-radius:4px;
+    padding:14px 16px; overflow-x:auto; font-size:13px; margin:0 0 16px;
+    color:#d7e5db;
+  }
+
+  .opts{display:flex; flex-direction:column; gap:8px;}
+  .opt{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    cursor:pointer;
+    font-size:14px;
+    transition:border-color .15s, background .15s;
+  }
+  .opt:hover{border-color:var(--trace-dim);}
+  .opt input{accent-color:var(--trace);}
+  .opt.correct{border-color:var(--mint); background:var(--mint-dim);}
+  .opt.incorrect{border-color:var(--red); background:var(--red-dim);}
+
+  textarea, input[type=text]{
+    width:100%;
+    background:#0a140f;
+    border:1px solid var(--line);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:14px;
+    padding:12px 14px;
+    border-radius:4px;
+    resize:vertical;
+  }
+  textarea{min-height:80px;}
+  textarea:focus, input[type=text]:focus{outline:none; border-color:var(--trace);}
+
+  .btn-row{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  button.action{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    background:none;
+    border:1px solid var(--trace-dim);
+    color:var(--trace);
+    padding:8px 16px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  button.action:hover{border-color:var(--trace); background:rgba(201,134,63,0.08);}
+  button.action:focus-visible{outline:2px solid var(--mint); outline-offset:2px;}
+
+  .reveal{
+    margin-top:14px;
+    padding:14px 16px;
+    background:rgba(127,224,181,0.06);
+    border:1px solid var(--mint-dim);
+    border-radius:4px;
+    font-size:14px;
+    display:none;
+    color:#cdeee0;
+  }
+  .reveal.show{display:block;}
+  .reveal b{color:var(--mint);}
+
+  .self-mark{display:flex; gap:8px; margin-top:12px;}
+  .self-mark button{
+    font-family:var(--mono); font-size:11.5px;
+    border:1px solid var(--line); background:none; color:var(--text-faint);
+    padding:6px 12px; border-radius:4px; cursor:pointer;
+  }
+  .self-mark button.active-yes{border-color:var(--mint); color:var(--mint); background:var(--mint-dim);}
+  .self-mark button.active-no{border-color:var(--red); color:var(--red); background:var(--red-dim);}
+
+  /* SCORE PANEL */
+  .score-panel{
+    position:sticky; bottom:20px;
+    margin:40px auto 0;
+    max-width:860px;
+    background:var(--board);
+    border:1px solid var(--trace-dim);
+    border-radius:8px;
+    padding:20px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    flex-wrap:wrap;
+  }
+  .score-num{font-family:var(--mono); font-size:28px; color:var(--mint); font-weight:600;}
+  .score-label{font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.08em; text-transform:uppercase;}
+  .score-fill{
+    flex:1; height:6px; background:var(--line); border-radius:3px; overflow:hidden; min-width:120px;
+  }
+  .score-fill-inner{height:100%; background:linear-gradient(90deg, var(--trace), var(--mint)); width:0%; transition:width .4s ease;}
+
+  footer{
+    text-align:center;
+    padding:40px 0 10px;
+    color:var(--text-faint);
+    font-family:var(--mono);
+    font-size:12px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+  @media (max-width:560px){
+    header.hero{padding:44px 0 28px;}
+    .score-panel{position:static; margin-top:32px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">IoT · Sensors &amp; Networks Coursework</div>
+    <h1>Practice Exam <span class="amp">&mdash;</span> Solve It Live</h1>
+    <p class="sub">50 points across five circuits: intro concepts, C++/Python, Arduino sensors &amp; actuators, networking &amp; APIs, and machine learning. Auto-graded where possible, self-check everywhere else.</p>
+    <div class="meta-row">
+      <span class="chip">30 questions</span>
+      <span class="chip">~60 min</span>
+      <span class="chip"><b>50</b> pts total</span>
+    </div>
+  </header>
+
+  <nav class="trace-nav">
+    <div class="trace-track" id="traceTrack"></div>
+  </nav>
+
+  <!-- SECTION A -->
+  <section class="block" id="sectionA">
+    <div class="block-head"><span class="block-tag">A</span><h2>Multiple Choice</h2></div>
+    <p class="block-sub">1 point each · 15 points · auto-graded</p>
+    <div id="mcqContainer"></div>
+  </section>
+
+  <!-- SECTION B -->
+  <section class="block" id="sectionB">
+    <div class="block-head"><span class="block-tag">B</span><h2>Fill in the Blank / Short Answer</h2></div>
+    <p class="block-sub">2 points each · 20 points · type an answer, then reveal &amp; self-mark</p>
+    <div id="fibContainer"></div>
+  </section>
+
+  <!-- SECTION C -->
+  <section class="block" id="sectionC">
+    <div class="block-head"><span class="block-tag">C</span><h2>Code Reading / Debugging</h2></div>
+    <p class="block-sub">3 points each · 9 points · type an answer, then reveal &amp; self-mark</p>
+    <div id="codeContainer"></div>
+  </section>
+
+  <!-- SECTION D -->
+  <section class="block" id="sectionD">
+    <div class="block-head"><span class="block-tag">D</span><h2>Short Essay</h2></div>
+    <p class="block-sub">3 points each · 6 points · type an answer, then reveal &amp; self-mark</p>
+    <div id="essayContainer"></div>
+  </section>
+
+  <footer>iot-practice-exam &middot; built for solo review &middot; no data leaves your browser</footer>
+</div>
+
+<div class="score-panel">
+  <div>
+    <div class="score-label">Current Score</div>
+    <div class="score-num"><span id="scoreVal">0</span> / 50</div>
+  </div>
+  <div class="score-fill"><div class="score-fill-inner" id="scoreFill"></div></div>
+  <button class="action" onclick="resetAll()">Reset Exam</button>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const mcq = [
+  {q:"Which layer of the 4-layer IoT architecture is responsible for data storage, processing, and analytics?",
+   opts:["Perception Layer","Network Layer","Processing/Middleware Layer","Application Layer"], correct:2},
+  {q:"Which protocol is best suited for a battery-powered sensor needing a lightweight publish/subscribe model?",
+   opts:["HTTP","MQTT","FTP","SMTP"], correct:1},
+  {q:"CoAP is designed for constrained devices and is based on which transport protocol?",
+   opts:["TCP","UDP","SCTP","ICMP"], correct:1},
+  {q:"Which IoT characteristic refers to different devices/platforms being able to work together?",
+   opts:["Scalability","Heterogeneity","Dynamic changes","Interconnectivity"], correct:1},
+  {q:"In C++, which operator is used for comparison (not assignment)?",
+   opts:["=","==",":=","~"], correct:1},
+  {q:"What does pinMode(ledPin, OUTPUT); do?",
+   opts:["Reads a value from ledPin","Configures ledPin to send signals out","Sets ledPin to PWM mode","Declares a variable"], correct:1},
+  {q:"With pinMode(buttonPin, INPUT_PULLUP);, what happens when the button is pressed?",
+   opts:["Reads HIGH","Reads LOW","Reads floating/random","No effect"], correct:1},
+  {q:"What is the formula for distance measured by an HC-SR04 ultrasonic sensor?",
+   opts:["duration * 0.034","duration * 0.034 / 2","duration / 0.034","duration * 2 / 0.034"], correct:1},
+  {q:"Which wires does an I2C LCD module require?",
+   opts:["12+ wires","VCC, GND, SDA, SCL","VCC, GND, TRIG, ECHO","Only power and ground"], correct:1},
+  {q:"Which of the following is true about DC motors on Arduino?",
+   opts:["They can run directly off Arduino digital pins","They require a driver like the L298N","They only need Servo.h","They cannot vary speed"], correct:1},
+  {q:"Which OSI layer handles routing and IP addresses?",
+   opts:["Layer 2 (Data Link)","Layer 3 (Network)","Layer 4 (Transport)","Layer 7 (Application)"], correct:1},
+  {q:"Which is a key difference between TCP and UDP?",
+   opts:["TCP is connectionless, UDP is connection-oriented","TCP is reliable, UDP is faster but unreliable","UDP guarantees delivery","TCP is used for streaming only"], correct:1},
+  {q:"In a REST API, which HTTP method is used to update existing data?",
+   opts:["GET","POST","PUT","DELETE"], correct:2},
+  {q:"In MQTT, what is the role of the broker?",
+   opts:["Stores sensor firmware","Routes messages between publishers and subscribers","Encrypts all traffic","Converts JSON to XML"], correct:1},
+  {q:"What does the input/output relationship look like for classical programming vs ML?",
+   opts:["Classical: Data + Answers → Rules; ML: Data + Rules → Answers",
+         "Classical: Data + Rules → Answers; ML: Data + Answers → Rules",
+         "Both are identical","Neither uses data"], correct:1},
+];
+
+const fib = [
+  {q:"In Python, code blocks are defined by ________ instead of curly braces.", answer:"Indentation."},
+  {q:"The Arduino function that runs once at startup is ________(), while the function that runs repeatedly is ________().", answer:"setup() runs once; loop() runs repeatedly."},
+  {q:"An LDR's resistance ________ (increases/decreases) as light increases.", answer:"Decreases."},
+  {q:"Write the correct comparison (not assignment) to check if x equals 5 in C++.", answer:"x == 5"},
+  {q:"Name the two pins used by the HC-SR04 ultrasonic sensor to send and receive pulses.", answer:"Trig pin and Echo pin."},
+  {q:"What does analogWrite(pin, value) control, and what is the numeric range of value?", answer:"Controls PWM (pulse-width modulation) output; range is 0–255."},
+  {q:"In the OSI model, name the protocol commonly associated with Layer 7 that is lightweight and publish/subscribe based.", answer:"MQTT."},
+  {q:"What does the acronym PEAS stand for in the context of intelligent agents?", answer:"Performance measure, Environment, Actuators, Sensors."},
+  {q:"Give the formula for Accuracy using a confusion matrix (TP, TN, FP, FN).", answer:"Accuracy = (TP + TN) / (TP + TN + FP + FN)"},
+  {q:"What is the key difference between supervised and unsupervised learning?", answer:"Supervised learning uses labeled data (known input→output pairs); unsupervised learning finds patterns in unlabeled data with no known output."},
+];
+
+const codeQs = [
+  {q:"What is wrong (if anything) with this code, and what will actually happen when it runs?",
+   code:`int ledPin = 13;
+void setup() { pinMode(ledPin, OUTPUT); }
+void loop() {
+  digitalWrite(ledPin, HIGH);
+  digitalWrite(ledPin, LOW);
+}`,
+   answer:"Missing delay() calls. The loop runs so fast that the LED toggles thousands of times per second — faster than the eye can register — so it appears dimly/constantly on rather than blinking."},
+  {q:"Identify the bug in this snippet and explain why it's a classic exam trap.",
+   code:`int x = 5;
+if (x = 10) {
+  Serial.println("x is ten");
+}`,
+   answer:"Uses = (assignment) instead of == (comparison). This assigns 10 to x and evaluates as true, so \"x is ten\" always prints regardless of x's original value."},
+  {q:"This code is meant to light an LED when an object is closer than 20cm. Will it work as intended? Explain your reasoning.",
+   code:`long duration = pulseIn(echoPin, HIGH);
+float distance = duration * 0.034 * 2;
+if (distance < 20) {
+  digitalWrite(13, HIGH);
+}`,
+   answer:"No — it multiplies by 2 instead of dividing. Correct formula: duration * 0.034 / 2. As written, distance is roughly 4x too large, causing incorrect trigger behavior."},
+];
+
+const essayQs = [
+  {q:"Explain why a DC motor cannot be driven directly from an Arduino digital pin the way an LED can, and what component solves this problem.",
+   answer:"Digital pins can only supply a small current (tens of mA); DC motors need far more current (and often different voltage). A driver like the L298N (H-bridge) sits between the Arduino and motor, using a low-current signal to switch a separate high-current supply — also enabling direction control."},
+  {q:"Compare TCP and UDP in terms of reliability and speed, and explain which would typically be preferred for a live video stream vs. a file download, and why.",
+   answer:"TCP is connection-oriented and reliable (acknowledges/retransmits) but has more overhead/latency. UDP is connectionless, faster, no delivery guarantee. File downloads need TCP (every byte matters). Live video streams typically prefer UDP (dropped frames are acceptable; low latency matters more)."},
+];
+
+/* ---------- STATE ---------- */
+let state = { mcq:{}, fib:{}, code:{}, essay:{} };
+
+function saveState(){ /* in-memory only, no localStorage per constraints */ }
+
+/* ---------- RENDER ---------- */
+const mcqContainer = document.getElementById('mcqContainer');
+mcq.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'q';
+  div.id = `mcq-${i}`;
+  div.innerHTML = `
+    <div class="qnum">Question ${i+1} of 15</div>
+    <div class="qtext">${item.q}</div>
+    <div class="opts">
+      ${item.opts.map((o,j)=>`
+        <label class="opt" data-idx="${j}">
+          <input type="radio" name="mcq${i}" value="${j}">
+          <span>${String.fromCharCode(97+j)}) ${o}</span>
+        </label>`).join('')}
+    </div>`;
+  mcqContainer.appendChild(div);
+});
+mcqContainer.addEventListener('change', e => {
+  if(e.target.type !== 'radio') return;
+  const [_, idx] = e.target.name.match(/mcq(\d+)/);
+  const i = parseInt(idx);
+  const chosen = parseInt(e.target.value);
+  state.mcq[i] = chosen;
+  const qdiv = document.getElementById(`mcq-${i}`);
+  qdiv.querySelectorAll('.opt').forEach(opt=>{
+    const j = parseInt(opt.dataset.idx);
+    opt.classList.remove('correct','incorrect');
+    if(j === mcq[i].correct) opt.classList.add('correct');
+    else if(j === chosen) opt.classList.add('incorrect');
+  });
+  qdiv.classList.remove('wrong','answered');
+  qdiv.classList.add(chosen === mcq[i].correct ? 'answered' : 'wrong');
+  updateScore();
+});
+
+function buildSelfCheckBlock(container, list, prefix, points){
+  list.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'q';
+    div.id = `${prefix}-${i}`;
+    div.innerHTML = `
+      <div class="qnum">Question ${i+1} of ${list.length} &middot; ${points} pts</div>
+      <div class="qtext">${item.q}</div>
+      ${item.code ? `<pre><code>${item.code.replace(/</g,'&lt;')}</code></pre>` : ''}
+      <textarea placeholder="Type your answer..." id="${prefix}-input-${i}"></textarea>
+      <div class="btn-row">
+        <button class="action" onclick="reveal('${prefix}',${i})">Reveal Answer</button>
+      </div>
+      <div class="reveal" id="${prefix}-reveal-${i}"><b>Model answer:</b> ${item.answer}</div>
+      <div class="self-mark" id="${prefix}-mark-${i}" style="display:none;">
+        <button onclick="mark('${prefix}',${i},true,${points})">✓ Got it right</button>
+        <button onclick="mark('${prefix}',${i},false,${points})">✗ Missed it</button>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+buildSelfCheckBlock(document.getElementById('fibContainer'), fib, 'fib', 2);
+buildSelfCheckBlock(document.getElementById('codeContainer'), codeQs, 'code', 3);
+buildSelfCheckBlock(document.getElementById('essayContainer'), essayQs, 'essay', 3);
+
+function reveal(prefix, i){
+  document.getElementById(`${prefix}-reveal-${i}`).classList.add('show');
+  document.getElementById(`${prefix}-mark-${i}`).style.display = 'flex';
+}
+function mark(prefix, i, correct, points){
+  const key = prefix === 'fib' ? 'fib' : prefix === 'code' ? 'code' : 'essay';
+  state[key][i] = correct ? points : 0;
+  const markDiv = document.getElementById(`${prefix}-mark-${i}`);
+  markDiv.querySelectorAll('button').forEach(b=>b.classList.remove('active-yes','active-no'));
+  markDiv.children[correct?0:1].classList.add(correct?'active-yes':'active-no');
+  const qdiv = document.getElementById(`${prefix}-${i}`);
+  qdiv.classList.remove('answered','wrong');
+  qdiv.classList.add(correct ? 'answered' : 'wrong');
+  updateScore();
+}
+
+/* ---------- SCORE ---------- */
+function updateScore(){
+  let total = 0;
+  Object.keys(state.mcq).forEach(i => { if(state.mcq[i] === mcq[i].correct) total += 1; });
+  Object.values(state.fib).forEach(v => total += v);
+  Object.values(state.code).forEach(v => total += v);
+  Object.values(state.essay).forEach(v => total += v);
+  document.getElementById('scoreVal').textContent = total;
+  document.getElementById('scoreFill').style.width = `${(total/50)*100}%`;
+  updateTrace();
+}
+
+function resetAll(){
+  state = { mcq:{}, fib:{}, code:{}, essay:{} };
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','incorrect'));
+  document.querySelectorAll('textarea').forEach(t=>t.value='');
+  document.querySelectorAll('.reveal').forEach(r=>r.classList.remove('show'));
+  document.querySelectorAll('.self-mark').forEach(s=>{s.style.display='none'; s.querySelectorAll('button').forEach(b=>b.classList.remove('active-yes','active-no'));});
+  document.querySelectorAll('.q').forEach(q=>q.classList.remove('answered','wrong'));
+  updateScore();
+}
+
+/* ---------- TRACE NAV ---------- */
+const sections = [
+  {id:'sectionA', label:'A · MCQ', total: mcq.length},
+  {id:'sectionB', label:'B · Fill-in', total: fib.length},
+  {id:'sectionC', label:'C · Debug', total: codeQs.length},
+  {id:'sectionD', label:'D · Essay', total: essayQs.length},
+];
+const track = document.getElementById('traceTrack');
+sections.forEach((s, idx) => {
+  const btn = document.createElement('button');
+  btn.className = 'trace-node';
+  btn.innerHTML = `<span class="trace-dot" id="dot-${s.id}"></span><span class="trace-label">${s.label}</span>`;
+  btn.onclick = () => document.getElementById(s.id).scrollIntoView({behavior:'smooth', block:'start'});
+  track.appendChild(btn);
+  if(idx < sections.length - 1){
+    const line = document.createElement('div');
+    line.className = 'trace-line';
+    line.id = `line-${s.id}`;
+    track.appendChild(line);
+  }
+});
+function updateTrace(){
+  const answeredCount = {
+    sectionA: Object.keys(state.mcq).length,
+    sectionB: Object.keys(state.fib).length,
+    sectionC: Object.keys(state.code).length,
+    sectionD: Object.keys(state.essay).length,
+  };
+  sections.forEach(s => {
+    const dot = document.getElementById(`dot-${s.id}`);
+    const done = answeredCount[s.id] >= s.total;
+    dot.classList.toggle('done', answeredCount[s.id] > 0);
+    dot.style.opacity = done ? '1' : (answeredCount[s.id] > 0 ? '0.7' : '1');
+    const line = document.getElementById(`line-${s.id}`);
+    if(line) line.classList.toggle('done', done);
+  });
+}
+updateScore();
+</script>
+</body>
+</html>
