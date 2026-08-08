@@ -3,565 +3,555 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IoT Practice Exam</title>
+<title>IoT Systems Check — 100Q</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0c1712;
-    --bg-raised: #101d17;
-    --board: #142a20;
-    --trace: #c9863f;
-    --trace-dim: #6b5334;
-    --mint: #7fe0b5;
-    --mint-dim: rgba(127,224,181,0.15);
-    --red: #e0616b;
-    --red-dim: rgba(224,97,107,0.15);
-    --text: #eef2ec;
-    --text-dim: #9fb0a5;
-    --text-faint: #5d7266;
-    --line: #24382c;
-    --mono: 'IBM Plex Mono', ui-monospace, monospace;
-    --sans: 'Inter', system-ui, sans-serif;
+    --bg:#071422;
+    --bg2:#0a1c2e;
+    --card:#0c2136;
+    --grid:rgba(94,200,232,0.09);
+    --blue:#5EC8E8;
+    --blue-dim:rgba(94,200,232,0.22);
+    --blue-faint:rgba(94,200,232,0.08);
+    --amber:#E8A857;
+    --mint:#7FE0B5;
+    --mint-dim:rgba(127,224,181,0.14);
+    --red:#F2666B;
+    --red-dim:rgba(242,102,107,0.14);
+    --text:#E8F1F7;
+    --text-dim:#7C9BB0;
+    --text-faint:#3F5A6C;
+    --disp:'Space Grotesk', sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'Inter', system-ui, sans-serif;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
   body{
     margin:0;
+    min-height:100vh;
     background:
-      radial-gradient(circle at 15% 8%, rgba(201,134,63,0.06), transparent 40%),
-      radial-gradient(circle at 85% 92%, rgba(127,224,181,0.05), transparent 45%),
+      radial-gradient(ellipse at 20% -10%, rgba(94,200,232,0.10), transparent 45%),
+      radial-gradient(ellipse at 90% 110%, rgba(232,168,87,0.06), transparent 45%),
       var(--bg);
     color:var(--text);
     font-family:var(--sans);
-    line-height:1.55;
+    position:relative;
+    overflow-x:hidden;
   }
-  /* faint circuit grid */
   body::before{
     content:"";
     position:fixed; inset:0;
     background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size:64px 64px;
-    opacity:0.25;
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:40px 40px;
     pointer-events:none;
     z-index:0;
   }
-  .wrap{position:relative; z-index:1; max-width:900px; margin:0 auto; padding:0 20px 120px;}
+  .screen{position:relative; z-index:1; min-height:100vh; display:none; flex-direction:column;}
+  .screen.active{display:flex;}
 
-  /* HERO */
-  header.hero{
-    padding:64px 0 40px;
-    border-bottom:1px solid var(--line);
+  /* ---------------- START SCREEN ---------------- */
+  #startScreen{align-items:center; justify-content:center; padding:40px 20px; text-align:center;}
+  .brk{
     position:relative;
+    padding:56px 48px;
+    max-width:560px;
   }
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:12px;
-    letter-spacing:0.18em;
+  .brk::before, .brk::after,
+  .brk .c2, .brk .c3{
+    content:""; position:absolute; width:26px; height:26px;
+    border:2px solid var(--blue);
+  }
+  .brk::before{top:0; left:0; border-right:none; border-bottom:none;}
+  .brk::after{bottom:0; right:0; border-left:none; border-top:none;}
+  .brk .c2{top:0; right:0; border-left:none; border-bottom:none;}
+  .brk .c3{bottom:0; left:0; border-right:none; border-top:none;}
+
+  .sys-tag{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--amber); margin-bottom:18px;
+  }
+  h1.title{
+    font-family:var(--disp); font-weight:700; font-size:clamp(30px,5.5vw,46px);
+    margin:0 0 16px; letter-spacing:-0.01em; line-height:1.1;
+  }
+  h1.title em{font-style:normal; color:var(--blue);}
+  .desc{color:var(--text-dim); font-size:15px; max-width:44ch; margin:0 auto 30px; line-height:1.6;}
+  .stat-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:36px;}
+  .stat{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+    border:1px solid rgba(94,200,232,0.25); background:var(--blue-faint);
+    padding:7px 13px; border-radius:2px;
+  }
+  .stat b{color:var(--blue); font-weight:600;}
+
+  button.big-btn{
+    font-family:var(--disp); font-weight:700; font-size:16px; letter-spacing:0.04em;
+    background:var(--blue); color:#04141F; border:none;
+    padding:16px 46px; border-radius:2px; cursor:pointer;
     text-transform:uppercase;
-    color:var(--trace);
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:18px;
+    transition:transform .12s ease, box-shadow .12s ease;
+    box-shadow:0 0 0 1px rgba(94,200,232,0.4), 0 8px 24px rgba(94,200,232,0.15);
   }
-  .eyebrow::before{
-    content:"";
-    width:22px; height:1px;
-    background:var(--trace);
-    display:inline-block;
-  }
-  h1{
-    font-family:var(--mono);
-    font-weight:600;
-    font-size:clamp(28px, 5vw, 44px);
-    margin:0 0 14px;
-    letter-spacing:-0.01em;
-  }
-  h1 .amp{color:var(--trace);}
-  .sub{color:var(--text-dim); max-width:56ch; font-size:15.5px; margin:0 0 28px;}
-  .meta-row{display:flex; flex-wrap:wrap; gap:10px;}
-  .chip{
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--text-dim);
-    border:1px solid var(--line);
-    background:var(--bg-raised);
-    padding:6px 12px;
-    border-radius:3px;
-  }
-  .chip b{color:var(--mint); font-weight:600;}
+  button.big-btn:hover{transform:translateY(-2px); box-shadow:0 0 0 1px var(--blue), 0 14px 30px rgba(94,200,232,0.25);}
+  button.big-btn:active{transform:translateY(0);}
+  button.big-btn:focus-visible{outline:2px solid var(--mint); outline-offset:3px;}
+  .hint{font-family:var(--mono); font-size:11px; color:var(--text-faint); margin-top:16px;}
 
-  /* PROGRESS TRACE — signature element */
-  .trace-nav{
-    position:sticky; top:0;
-    z-index:10;
-    background:rgba(12,23,18,0.92);
+  /* ---------------- QUIZ SCREEN ---------------- */
+  #quizScreen{align-items:stretch;}
+  .topbar{
+    display:flex; align-items:center; gap:16px;
+    padding:16px 24px;
+    border-bottom:1px solid rgba(94,200,232,0.15);
+    background:rgba(7,20,34,0.85);
     backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line);
-    padding:14px 0;
-    margin-bottom:0;
+    position:sticky; top:0; z-index:5;
   }
-  .trace-track{
-    display:flex; align-items:center; gap:0;
-    max-width:900px; margin:0 auto; padding:0 20px;
-    overflow-x:auto;
-    scrollbar-width:none;
+  .ruler{
+    flex:1; height:20px; position:relative;
+    background:
+      repeating-linear-gradient(90deg, rgba(94,200,232,0.2) 0 1px, transparent 1px 5%);
+    border-bottom:1px solid rgba(94,200,232,0.25);
   }
-  .trace-track::-webkit-scrollbar{display:none;}
-  .trace-node{
-    flex:0 0 auto;
-    display:flex; align-items:center;
-    cursor:pointer;
-    background:none; border:none;
-    font-family:var(--mono);
-    color:var(--text-faint);
+  .ruler-fill{
+    position:absolute; left:0; top:0; bottom:0;
+    background:linear-gradient(90deg, var(--blue-dim), var(--blue));
+    width:0%;
+    transition:width .3s ease;
   }
-  .trace-dot{
-    width:9px; height:9px; border-radius:50%;
-    background:var(--trace-dim);
-    border:2px solid var(--trace-dim);
-    transition:all .25s ease;
-    flex:0 0 auto;
+  .ruler-fill::after{
+    content:""; position:absolute; right:-1px; top:-3px; bottom:-3px; width:2px;
+    background:var(--amber);
   }
-  .trace-dot.done{background:var(--trace); border-color:var(--trace); box-shadow:0 0 8px rgba(201,134,63,0.6);}
-  .trace-label{font-size:11px; padding:0 10px; white-space:nowrap; transition:color .2s;}
-  .trace-node:hover .trace-label, .trace-node:hover .trace-dot{color:var(--trace); border-color:var(--trace);}
-  .trace-line{
-    width:36px; height:1px;
-    background:var(--trace-dim);
-    flex:0 0 auto;
-  }
-  .trace-line.done{background:var(--trace);}
-
-  /* SECTIONS */
-  section.block{padding:56px 0; border-bottom:1px solid var(--line);}
-  section.block:last-of-type{border-bottom:none;}
-  .block-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px;}
-  .block-tag{
-    font-family:var(--mono); font-size:12px; color:var(--trace);
-    border:1px solid var(--trace-dim); padding:2px 8px; border-radius:3px;
-  }
-  h2{font-family:var(--mono); font-size:22px; margin:0; font-weight:600;}
-  .block-sub{color:var(--text-faint); font-size:13.5px; margin:6px 0 32px;}
-
-  .q{
-    background:var(--board);
-    border:1px solid var(--line);
-    border-radius:6px;
-    padding:22px 24px;
-    margin-bottom:16px;
-    position:relative;
-  }
-  .q::before{
-    content:"";
-    position:absolute; left:-1px; top:16px; bottom:16px; width:2px;
-    background:var(--line);
-    border-radius:2px;
-    transition:background .2s;
-  }
-  .q.answered::before{background:var(--mint);}
-  .q.wrong::before{background:var(--red);}
-  .qnum{font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-bottom:8px;}
-  .qtext{font-size:15.5px; margin-bottom:16px; color:var(--text);}
-  .qtext code, pre code{font-family:var(--mono); font-size:13.5px;}
-  pre{
-    background:#0a140f; border:1px solid var(--line); border-radius:4px;
-    padding:14px 16px; overflow-x:auto; font-size:13px; margin:0 0 16px;
-    color:#d7e5db;
-  }
-
-  .opts{display:flex; flex-direction:column; gap:8px;}
-  .opt{
-    display:flex; align-items:center; gap:10px;
-    padding:10px 12px;
-    border:1px solid var(--line);
-    border-radius:4px;
-    cursor:pointer;
-    font-size:14px;
-    transition:border-color .15s, background .15s;
-  }
-  .opt:hover{border-color:var(--trace-dim);}
-  .opt input{accent-color:var(--trace);}
-  .opt.correct{border-color:var(--mint); background:var(--mint-dim);}
-  .opt.incorrect{border-color:var(--red); background:var(--red-dim);}
-
-  textarea, input[type=text]{
-    width:100%;
-    background:#0a140f;
-    border:1px solid var(--line);
-    color:var(--text);
-    font-family:var(--sans);
-    font-size:14px;
-    padding:12px 14px;
-    border-radius:4px;
-    resize:vertical;
-  }
-  textarea{min-height:80px;}
-  textarea:focus, input[type=text]:focus{outline:none; border-color:var(--trace);}
-
-  .btn-row{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
-  button.action{
-    font-family:var(--mono);
-    font-size:12.5px;
-    letter-spacing:0.03em;
-    background:none;
-    border:1px solid var(--trace-dim);
-    color:var(--trace);
-    padding:8px 16px;
-    border-radius:4px;
-    cursor:pointer;
+  .qcount{font-family:var(--mono); font-size:12.5px; color:var(--text-dim); white-space:nowrap;}
+  .qcount b{color:var(--blue);}
+  #endBtn{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.05em;
+    background:none; border:1px solid rgba(242,102,107,0.4); color:var(--red);
+    padding:8px 16px; border-radius:2px; cursor:pointer; white-space:nowrap;
     transition:all .15s;
   }
-  button.action:hover{border-color:var(--trace); background:rgba(201,134,63,0.08);}
-  button.action:focus-visible{outline:2px solid var(--mint); outline-offset:2px;}
+  #endBtn:hover{background:var(--red-dim); border-color:var(--red);}
 
-  .reveal{
-    margin-top:14px;
-    padding:14px 16px;
-    background:rgba(127,224,181,0.06);
-    border:1px solid var(--mint-dim);
-    border-radius:4px;
-    font-size:14px;
-    display:none;
-    color:#cdeee0;
+  .qwrap{flex:1; display:flex; align-items:center; justify-content:center; padding:36px 20px;}
+  .qframe{
+    position:relative;
+    width:100%; max-width:620px;
+    padding:40px 36px;
+    background:var(--card);
+    border:1px solid rgba(94,200,232,0.15);
   }
-  .reveal.show{display:block;}
-  .reveal b{color:var(--mint);}
+  .qframe::before, .qframe::after,
+  .qframe .cc2, .qframe .cc3{
+    content:""; position:absolute; width:20px; height:20px; border:2px solid var(--amber);
+  }
+  .qframe::before{top:-2px; left:-2px; border-right:none; border-bottom:none;}
+  .qframe::after{bottom:-2px; right:-2px; border-left:none; border-top:none;}
+  .qframe .cc2{top:-2px; right:-2px; border-left:none; border-bottom:none;}
+  .qframe .cc3{bottom:-2px; left:-2px; border-right:none; border-top:none;}
 
-  .self-mark{display:flex; gap:8px; margin-top:12px;}
-  .self-mark button{
-    font-family:var(--mono); font-size:11.5px;
-    border:1px solid var(--line); background:none; color:var(--text-faint);
-    padding:6px 12px; border-radius:4px; cursor:pointer;
-  }
-  .self-mark button.active-yes{border-color:var(--mint); color:var(--mint); background:var(--mint-dim);}
-  .self-mark button.active-no{border-color:var(--red); color:var(--red); background:var(--red-dim);}
+  .qmeta{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  .qtopic{font-family:var(--mono); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--amber);}
+  .qtype{font-family:var(--mono); font-size:10.5px; color:var(--text-faint); border:1px solid var(--text-faint); padding:2px 8px; border-radius:2px;}
+  .qtext{font-family:var(--sans); font-size:18px; line-height:1.5; margin-bottom:28px; color:var(--text);}
 
-  /* SCORE PANEL */
-  .score-panel{
-    position:sticky; bottom:20px;
-    margin:40px auto 0;
-    max-width:860px;
-    background:var(--board);
-    border:1px solid var(--trace-dim);
-    border-radius:8px;
-    padding:20px 24px;
-    display:flex; align-items:center; justify-content:space-between;
-    gap:16px;
-    box-shadow:0 10px 40px rgba(0,0,0,0.5);
-    flex-wrap:wrap;
+  .opts-mcq{display:flex; flex-direction:column; gap:10px;}
+  .opt{
+    display:flex; align-items:center; gap:12px;
+    padding:13px 16px;
+    border:1px solid rgba(94,200,232,0.2);
+    border-radius:2px;
+    cursor:pointer;
+    font-size:14.5px;
+    background:rgba(94,200,232,0.02);
+    transition:border-color .15s, background .15s;
   }
-  .score-num{font-family:var(--mono); font-size:28px; color:var(--mint); font-weight:600;}
-  .score-label{font-family:var(--mono); font-size:11px; color:var(--text-faint); letter-spacing:0.08em; text-transform:uppercase;}
-  .score-fill{
-    flex:1; height:6px; background:var(--line); border-radius:3px; overflow:hidden; min-width:120px;
+  .opt:hover{border-color:var(--blue-dim); background:var(--blue-faint);}
+  .opt .tag{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+    width:20px; height:20px; border:1px solid var(--text-faint); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
   }
-  .score-fill-inner{height:100%; background:linear-gradient(90deg, var(--trace), var(--mint)); width:0%; transition:width .4s ease;}
+  .opt.correct{border-color:var(--mint); background:var(--mint-dim);}
+  .opt.correct .tag{border-color:var(--mint); color:var(--mint);}
+  .opt.incorrect{border-color:var(--red); background:var(--red-dim);}
+  .opt.incorrect .tag{border-color:var(--red); color:var(--red);}
+  .opt.disabled{pointer-events:none; opacity:0.55;}
+  .opt.disabled.correct, .opt.disabled.incorrect{opacity:1;}
+
+  .opts-tf{display:flex; gap:14px;}
+  .tfbtn{
+    flex:1; padding:22px 0; text-align:center;
+    font-family:var(--disp); font-weight:700; font-size:16px; letter-spacing:0.06em;
+    border:1px solid rgba(94,200,232,0.25); border-radius:2px; cursor:pointer;
+    background:rgba(94,200,232,0.02); color:var(--text);
+    transition:all .15s;
+  }
+  .tfbtn:hover{border-color:var(--blue); background:var(--blue-faint);}
+  .tfbtn.correct{border-color:var(--mint); background:var(--mint-dim); color:var(--mint);}
+  .tfbtn.incorrect{border-color:var(--red); background:var(--red-dim); color:var(--red);}
+  .tfbtn.disabled{pointer-events:none;}
+
+  .navrow{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:30px;}
+  .navbtn{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em;
+    background:none; border:1px solid rgba(94,200,232,0.3); color:var(--blue);
+    padding:10px 22px; border-radius:2px; cursor:pointer;
+    transition:all .15s;
+  }
+  .navbtn:hover:not(:disabled){background:var(--blue-faint); border-color:var(--blue);}
+  .navbtn:disabled{opacity:0.3; cursor:not-allowed;}
+  .navbtn.primary{background:var(--blue); color:#04141F; border-color:var(--blue); font-weight:600;}
+  .navbtn.primary:hover{transform:translateY(-1px);}
+
+  /* ---------------- RESULT SCREEN ---------------- */
+  #resultScreen{align-items:center; justify-content:center; padding:40px 20px; text-align:center;}
+  .score-ring{
+    width:180px; height:180px; border-radius:50%;
+    border:1px solid rgba(94,200,232,0.2);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    margin:0 auto 30px;
+    background:
+      conic-gradient(var(--blue) calc(var(--pct,0) * 1%), rgba(94,200,232,0.08) 0);
+    position:relative;
+  }
+  .score-ring::before{
+    content:""; position:absolute; inset:10px; border-radius:50%; background:var(--bg);
+  }
+  .score-ring .num{position:relative; font-family:var(--disp); font-weight:700; font-size:38px; z-index:1;}
+  .score-ring .lbl{position:relative; font-family:var(--mono); font-size:11px; color:var(--text-dim); z-index:1; margin-top:2px;}
+
+  .breakdown{display:flex; flex-direction:column; gap:10px; max-width:440px; margin:0 auto 34px; text-align:left;}
+  .bd-row{display:flex; align-items:center; gap:12px; font-family:var(--mono); font-size:12.5px;}
+  .bd-name{width:150px; color:var(--text-dim); flex:0 0 auto;}
+  .bd-bar{flex:1; height:6px; background:rgba(94,200,232,0.1); border-radius:3px; overflow:hidden;}
+  .bd-bar-fill{height:100%; background:var(--blue); border-radius:3px;}
+  .bd-score{width:44px; text-align:right; color:var(--text); flex:0 0 auto;}
 
   footer{
-    text-align:center;
-    padding:40px 0 10px;
-    color:var(--text-faint);
-    font-family:var(--mono);
-    font-size:12px;
+    text-align:center; padding:18px 0; color:var(--text-faint);
+    font-family:var(--mono); font-size:11px; position:relative; z-index:1;
   }
 
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{transition:none !important;}
-  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
   @media (max-width:560px){
-    header.hero{padding:44px 0 28px;}
-    .score-panel{position:static; margin-top:32px;}
+    .qframe{padding:30px 20px;}
+    .brk{padding:40px 24px;}
+    .opts-tf{flex-direction:row;}
+    .bd-name{width:110px; font-size:11px;}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="hero">
-    <div class="eyebrow">IoT · Sensors &amp; Networks Coursework</div>
-    <h1>Practice Exam <span class="amp">&mdash;</span> Solve It Live</h1>
-    <p class="sub">50 points across five circuits: intro concepts, C++/Python, Arduino sensors &amp; actuators, networking &amp; APIs, and machine learning. Auto-graded where possible, self-check everywhere else.</p>
-    <div class="meta-row">
-      <span class="chip">30 questions</span>
-      <span class="chip">~60 min</span>
-      <span class="chip"><b>50</b> pts total</span>
+<!-- START -->
+<div class="screen active" id="startScreen">
+  <div class="brk">
+    <span class="c2"></span><span class="c3"></span>
+    <div class="sys-tag">// Diagnostic Sequence</div>
+    <h1 class="title">IoT Systems <em>Check</em></h1>
+    <p class="desc">100 questions across five subsystems: IoT fundamentals, C++/Python, Arduino sensors &amp; actuators, networking &amp; APIs, and machine learning. Multiple choice and true/false only.</p>
+    <div class="stat-row">
+      <span class="stat"><b>100</b> questions</span>
+      <span class="stat">MCQ + True/False</span>
+      <span class="stat">Instant feedback</span>
+      <span class="stat">End anytime</span>
     </div>
-  </header>
-
-  <nav class="trace-nav">
-    <div class="trace-track" id="traceTrack"></div>
-  </nav>
-
-  <!-- SECTION A -->
-  <section class="block" id="sectionA">
-    <div class="block-head"><span class="block-tag">A</span><h2>Multiple Choice</h2></div>
-    <p class="block-sub">1 point each · 15 points · auto-graded</p>
-    <div id="mcqContainer"></div>
-  </section>
-
-  <!-- SECTION B -->
-  <section class="block" id="sectionB">
-    <div class="block-head"><span class="block-tag">B</span><h2>Fill in the Blank / Short Answer</h2></div>
-    <p class="block-sub">2 points each · 20 points · type an answer, then reveal &amp; self-mark</p>
-    <div id="fibContainer"></div>
-  </section>
-
-  <!-- SECTION C -->
-  <section class="block" id="sectionC">
-    <div class="block-head"><span class="block-tag">C</span><h2>Code Reading / Debugging</h2></div>
-    <p class="block-sub">3 points each · 9 points · type an answer, then reveal &amp; self-mark</p>
-    <div id="codeContainer"></div>
-  </section>
-
-  <!-- SECTION D -->
-  <section class="block" id="sectionD">
-    <div class="block-head"><span class="block-tag">D</span><h2>Short Essay</h2></div>
-    <p class="block-sub">3 points each · 6 points · type an answer, then reveal &amp; self-mark</p>
-    <div id="essayContainer"></div>
-  </section>
-
-  <footer>iot-practice-exam &middot; built for solo review &middot; no data leaves your browser</footer>
-</div>
-
-<div class="score-panel">
-  <div>
-    <div class="score-label">Current Score</div>
-    <div class="score-num"><span id="scoreVal">0</span> / 50</div>
+    <button class="big-btn" id="beginBtn">Begin</button>
+    <div class="hint">Score reveals when you end the run</div>
   </div>
-  <div class="score-fill"><div class="score-fill-inner" id="scoreFill"></div></div>
-  <button class="action" onclick="resetAll()">Reset Exam</button>
 </div>
+
+<!-- QUIZ -->
+<div class="screen" id="quizScreen">
+  <div class="topbar">
+    <div class="qcount"><b id="qNumNow">1</b>/100</div>
+    <div class="ruler"><div class="ruler-fill" id="rulerFill"></div></div>
+    <button id="endBtn">End Exam</button>
+  </div>
+  <div class="qwrap">
+    <div class="qframe" id="qframe">
+      <span class="cc2"></span><span class="cc3"></span>
+      <div class="qmeta">
+        <span class="qtopic" id="qTopic">Topic</span>
+        <span class="qtype" id="qType">MCQ</span>
+      </div>
+      <div class="qtext" id="qText">Question text</div>
+      <div id="optsHost"></div>
+      <div class="navrow">
+        <button class="navbtn" id="prevBtn">&larr; Prev</button>
+        <button class="navbtn primary" id="nextBtn">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="resultScreen">
+  <div>
+    <div class="sys-tag">// Run Complete</div>
+    <div class="score-ring" id="scoreRing" style="--pct:0">
+      <div class="num" id="finalScore">0</div>
+      <div class="lbl">out of 100</div>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+    <button class="big-btn" id="restartBtn">Restart</button>
+  </div>
+</div>
+
+<footer>iot-systems-check &middot; runs entirely in your browser &middot; no data stored</footer>
 
 <script>
-/* ---------- DATA ---------- */
-const mcq = [
-  {q:"Which layer of the 4-layer IoT architecture is responsible for data storage, processing, and analytics?",
-   opts:["Perception Layer","Network Layer","Processing/Middleware Layer","Application Layer"], correct:2},
-  {q:"Which protocol is best suited for a battery-powered sensor needing a lightweight publish/subscribe model?",
-   opts:["HTTP","MQTT","FTP","SMTP"], correct:1},
-  {q:"CoAP is designed for constrained devices and is based on which transport protocol?",
-   opts:["TCP","UDP","SCTP","ICMP"], correct:1},
-  {q:"Which IoT characteristic refers to different devices/platforms being able to work together?",
-   opts:["Scalability","Heterogeneity","Dynamic changes","Interconnectivity"], correct:1},
-  {q:"In C++, which operator is used for comparison (not assignment)?",
-   opts:["=","==",":=","~"], correct:1},
-  {q:"What does pinMode(ledPin, OUTPUT); do?",
-   opts:["Reads a value from ledPin","Configures ledPin to send signals out","Sets ledPin to PWM mode","Declares a variable"], correct:1},
-  {q:"With pinMode(buttonPin, INPUT_PULLUP);, what happens when the button is pressed?",
-   opts:["Reads HIGH","Reads LOW","Reads floating/random","No effect"], correct:1},
-  {q:"What is the formula for distance measured by an HC-SR04 ultrasonic sensor?",
-   opts:["duration * 0.034","duration * 0.034 / 2","duration / 0.034","duration * 2 / 0.034"], correct:1},
-  {q:"Which wires does an I2C LCD module require?",
-   opts:["12+ wires","VCC, GND, SDA, SCL","VCC, GND, TRIG, ECHO","Only power and ground"], correct:1},
-  {q:"Which of the following is true about DC motors on Arduino?",
-   opts:["They can run directly off Arduino digital pins","They require a driver like the L298N","They only need Servo.h","They cannot vary speed"], correct:1},
-  {q:"Which OSI layer handles routing and IP addresses?",
-   opts:["Layer 2 (Data Link)","Layer 3 (Network)","Layer 4 (Transport)","Layer 7 (Application)"], correct:1},
-  {q:"Which is a key difference between TCP and UDP?",
-   opts:["TCP is connectionless, UDP is connection-oriented","TCP is reliable, UDP is faster but unreliable","UDP guarantees delivery","TCP is used for streaming only"], correct:1},
-  {q:"In a REST API, which HTTP method is used to update existing data?",
-   opts:["GET","POST","PUT","DELETE"], correct:2},
-  {q:"In MQTT, what is the role of the broker?",
-   opts:["Stores sensor firmware","Routes messages between publishers and subscribers","Encrypts all traffic","Converts JSON to XML"], correct:1},
-  {q:"What does the input/output relationship look like for classical programming vs ML?",
-   opts:["Classical: Data + Answers → Rules; ML: Data + Rules → Answers",
-         "Classical: Data + Rules → Answers; ML: Data + Answers → Rules",
-         "Both are identical","Neither uses data"], correct:1},
+/* ============ QUESTION BANK ============ */
+const T = ['Intro to IoT','C++ & Python','Arduino','Networks & APIs','Machine Learning'];
+const Q = [
+// ---- INTRO TO IoT (15) ----
+{t:0,type:'mcq',q:'What does "IoT" stand for?',o:['Internet of Technology','Internet of Things','Interconnected Object Transfer','Integrated Object Tracking'],c:1},
+{t:0,type:'tf',q:'The Perception Layer is responsible for physical sensors, actuators, and data collection.',c:true},
+{t:0,type:'mcq',q:'Which layer of the 4-layer IoT model transmits data using Wi-Fi, Zigbee, or cellular?',o:['Perception','Network','Processing/Middleware','Application'],c:1},
+{t:0,type:'tf',q:'MQTT is a request/response protocol like HTTP.',c:false},
+{t:0,type:'mcq',q:'Which protocol is UDP-based, designed for constrained devices, and works similarly to HTTP?',o:['MQTT','CoAP','Zigbee','LoRaWAN'],c:1},
+{t:0,type:'tf',q:'Zigbee supports mesh networking.',c:true},
+{t:0,type:'mcq',q:'Which wireless protocol offers the longest range but the lowest data rate?',o:['Wi-Fi','Bluetooth','LoRaWAN','Zigbee'],c:2},
+{t:0,type:'tf',q:'Wi-Fi has higher bandwidth but also higher power consumption compared to Zigbee.',c:true},
+{t:0,type:'mcq',q:'"Heterogeneity" in IoT refers to:',o:['Huge numbers of connected devices','Different devices/platforms working together','Devices going online and offline','Protecting data and physical safety'],c:1},
+{t:0,type:'tf',q:'M2M stands for "Machine-to-Machine" communication.',c:true},
+{t:0,type:'mcq',q:'Which of these is NOT one of the 4 layers of the typical IoT architecture?',o:['Perception','Transport','Network','Application'],c:1},
+{t:0,type:'tf',q:'Smart agriculture and industrial IoT (IIoT) are examples of IoT applications.',c:true},
+{t:0,type:'mcq',q:'Which best describes "Scalability" as an IoT characteristic?',o:['Devices going to sleep and waking up','The system supporting a huge number of devices','Devices working across different platforms','Data being encrypted in transit'],c:1},
+{t:0,type:'tf',q:'Bluetooth/BLE is best suited for long-range communication across an entire city.',c:false},
+{t:0,type:'mcq',q:'In the 4-layer IoT model, which layer includes smart home apps and dashboards?',o:['Perception','Network','Processing/Middleware','Application'],c:3},
+
+// ---- C++ & PYTHON (15) ----
+{t:1,type:'mcq',q:'Which language is typically used to program Arduino microcontrollers?',o:['Python','C++','JavaScript','Java'],c:1},
+{t:1,type:'tf',q:'Python requires semicolons to end each statement.',c:false},
+{t:1,type:'mcq',q:'In C++, what does the operator `==` do?',o:['Assigns a value','Compares two values','Declares a variable','Ends a statement'],c:1},
+{t:1,type:'tf',q:'In Python, indentation defines code blocks instead of curly braces.',c:true},
+{t:1,type:'mcq',q:'Which Python data structure uses key-value pairs?',o:['List','Tuple','Dictionary','Array'],c:2},
+{t:1,type:'tf',q:'C++ is an interpreted language, executed line by line.',c:false},
+{t:1,type:'mcq',q:'What is the correct Python syntax for a loop counting 0 through 9?',o:['for(i=0;i<10;i++)','for i in range(10):','for i = 0 to 9','loop(0,10)'],c:1},
+{t:1,type:'tf',q:'In C++, variables must be declared with an explicit type, e.g. `int x = 5;`.',c:true},
+{t:1,type:'mcq',q:'What does `void` mean when used as a function\'s return type in C++?',o:['It returns a string','It returns nothing','It returns an integer','It is a syntax error'],c:1},
+{t:1,type:'tf',q:'`print(x)` is valid syntax in Python for outputting a variable\'s value.',c:true},
+{t:1,type:'mcq',q:'What is a common exam trap regarding Python\'s `range(n)`?',o:['It goes from 1 to n','It goes from 0 to n-1','It goes from 0 to n','It skips even numbers'],c:1},
+{t:1,type:'tf',q:'Curly braces `{}` are used in Python to define code blocks, just like in C++.',c:false},
+{t:1,type:'mcq',q:'Which Python library is commonly used for making API/HTTP requests?',o:['numpy','matplotlib','requests','scikit-learn'],c:2},
+{t:1,type:'tf',q:'`cout <<` is used in C++ to print output, similar to Python\'s `print()`.',c:true},
+{t:1,type:'mcq',q:'Which of these correctly declares a function in C++?',o:['def add(a, b):','function add(a, b)','int add(int a, int b) { return a+b; }','add(a, b) => a+b'],c:2},
+
+// ---- ARDUINO (25) ----
+{t:2,type:'mcq',q:'What does `pinMode(pin, INPUT_PULLUP);` enable?',o:['An external pull-down resistor','The pin\'s internal pull-up resistor','PWM output on the pin','Analog reading mode'],c:1},
+{t:2,type:'tf',q:'With INPUT_PULLUP, a pressed button reads HIGH.',c:false},
+{t:2,type:'mcq',q:'`analogRead(pin)` returns a value in what range?',o:['0–1','0–255','0–1023','0–100'],c:2},
+{t:2,type:'tf',q:'`analogWrite(pin, value)` accepts a range from 0 to 255.',c:true},
+{t:2,type:'mcq',q:'Which function reads the duration of a pulse, commonly used with the HC-SR04?',o:['digitalRead()','analogRead()','pulseIn()','Serial.read()'],c:2},
+{t:2,type:'tf',q:'The formula for HC-SR04 distance is `duration * 0.034 / 2`.',c:true},
+{t:2,type:'mcq',q:'Why do we divide by 2 in the ultrasonic distance formula?',o:['To convert to inches','Because sound travels to the object and back (round trip)','To account for temperature','It\'s a rounding correction'],c:1},
+{t:2,type:'tf',q:'An LDR\'s resistance increases as light increases.',c:false},
+{t:2,type:'mcq',q:'What determines whether a higher analog reading from an LDR circuit means "brighter" or "darker"?',o:['The Arduino model','Whether the LDR is on top or bottom of the voltage divider','The baud rate','The delay() value'],c:1},
+{t:2,type:'tf',q:'A servo motor is controlled using `servo.write(angle)`, with a range of 0–180 degrees.',c:true},
+{t:2,type:'mcq',q:'Why can\'t a DC motor be driven directly from an Arduino digital pin?',o:['DC motors only work with AC power','The pin can\'t supply enough current','DC motors need Serial communication','There is no such limitation'],c:1},
+{t:2,type:'tf',q:'A stepper motor moves in fixed "steps" and doesn\'t need feedback for position control.',c:true},
+{t:2,type:'mcq',q:'What does the Trig pin on an HC-SR04 do?',o:['Receives the reflected pulse','Sends out the ultrasonic pulse','Powers the sensor','Grounds the circuit'],c:1},
+{t:2,type:'tf',q:'`delayMicroseconds()` is used for very short delays, often paired with the HC-SR04\'s trigger pulse.',c:true},
+{t:2,type:'mcq',q:'How many wires does a standard I2C LCD module typically require?',o:['12+','8','4 (VCC, GND, SDA, SCL)','2'],c:2},
+{t:2,type:'tf',q:'Forgetting `delay()` after `digitalWrite(pin, LOW)` can make an LED appear to stay on, because the loop runs too fast to see the off-state.',c:true},
+{t:2,type:'mcq',q:'What does `Serial.begin(9600);` do?',o:['Starts PWM output','Initializes serial communication for debugging at 9600 baud','Turns on the built-in LED','Sets the pin mode'],c:1},
+{t:2,type:'tf',q:'`digitalRead(pin)` is used to set a pin\'s output state.',c:false},
+{t:2,type:'mcq',q:'In the classic traffic light sequence, which color typically has the shortest delay?',o:['Red','Yellow','Green','All are equal'],c:1},
+{t:2,type:'tf',q:'A push button wired with INPUT_PULLUP needs an external pull-down resistor.',c:false},
+{t:2,type:'mcq',q:'Which library is used for controlling a servo motor in Arduino?',o:['Stepper.h','Wire.h','Servo.h','LiquidCrystal.h'],c:2},
+{t:2,type:'tf',q:'`analogWrite()` produces a true analog voltage output, not PWM.',c:false},
+{t:2,type:'mcq',q:'What does the Echo pin on an HC-SR04 do?',o:['Sends the ultrasonic pulse','Receives the reflected pulse','Powers the ground','It is unused'],c:1},
+{t:2,type:'tf',q:'`pinMode()` must be called before you can reliably use `digitalWrite()` or `digitalRead()` on a pin.',c:true},
+{t:2,type:'mcq',q:'Which component is typically needed to control a DC motor\'s direction and speed from Arduino?',o:['A resistor','An H-bridge driver like the L298N','An LDR','The Servo library'],c:1},
+
+// ---- NETWORKS & APIs (25) ----
+{t:3,type:'mcq',q:'How many layers does the OSI model have?',o:['4','5','7','9'],c:2},
+{t:3,type:'tf',q:'The Physical layer (Layer 1) of the OSI model deals with cables and radio signals.',c:true},
+{t:3,type:'mcq',q:'Which OSI layer handles MAC addresses and switches?',o:['Layer 1 (Physical)','Layer 2 (Data Link)','Layer 3 (Network)','Layer 4 (Transport)'],c:1},
+{t:3,type:'tf',q:'TCP is connectionless and does not guarantee delivery.',c:false},
+{t:3,type:'mcq',q:'Which transport protocol is typically preferred for live video streaming, where speed matters more than perfect reliability?',o:['TCP','UDP','FTP','SMTP'],c:1},
+{t:3,type:'tf',q:'HTTPS typically uses port 443.',c:true},
+{t:3,type:'mcq',q:'Which HTTP method is used to retrieve data from a REST API?',o:['POST','GET','PUT','DELETE'],c:1},
+{t:3,type:'tf',q:'HTTP typically uses port 80.',c:true},
+{t:3,type:'mcq',q:'What format is commonly used to exchange data in REST APIs?',o:['XML only','CSV','JSON','Plain text only'],c:2},
+{t:3,type:'tf',q:'In MQTT, devices publish and subscribe to named channels called "topics."',c:true},
+{t:3,type:'mcq',q:'What is the role of a "gateway" in an IoT network?',o:['Stores ML models','Connects IoT devices to the wider internet/cloud','Encrypts passwords','Displays sensor data'],c:1},
+{t:3,type:'tf',q:'A router connects devices within the same network, while a switch connects different networks.',c:false},
+{t:3,type:'mcq',q:'Which HTTP method is used to remove data via a REST API?',o:['GET','POST','PUT','DELETE'],c:3},
+{t:3,type:'tf',q:'In the client-server model, the server initiates requests and the client responds.',c:false},
+{t:3,type:'mcq',q:'What does "latency" refer to in networking?',o:['Amount of data that can be transmitted','Delay in data transmission','A type of IP address','A security protocol'],c:1},
+{t:3,type:'tf',q:'A MAC address is a hardware address, while an IP address is a network identifier.',c:true},
+{t:3,type:'mcq',q:'Which HTTP method is used to send/create new data via a REST API?',o:['GET','POST','PUT','DELETE'],c:1},
+{t:3,type:'tf',q:'MQTT is generally lighter-weight than HTTP, making it ideal for battery-powered IoT devices.',c:true},
+{t:3,type:'mcq',q:'Which OSI layer is responsible for encryption and data formatting?',o:['Session','Presentation','Transport','Application'],c:1},
+{t:3,type:'tf',q:'"Bandwidth" refers to the delay in data transmission.',c:false},
+{t:3,type:'mcq',q:'Which OSI layer manages opening, maintaining, and closing a communication session?',o:['Session','Presentation','Network','Data Link'],c:0},
+{t:3,type:'tf',q:'CoAP is designed to be similar to HTTP but lighter, and runs over UDP.',c:true},
+{t:3,type:'mcq',q:'What is the primary role of an MQTT "broker"?',o:['Encrypts data end-to-end','Routes/relays messages between publishers and subscribers','Converts JSON to binary','Assigns IP addresses'],c:1},
+{t:3,type:'tf',q:'A REST API\'s PUT method is generally used to retrieve existing data.',c:false},
+{t:3,type:'mcq',q:'Which of the following is a cloud platform example used for storing/processing IoT data?',o:['AWS IoT','MQTT','OSI','L298N'],c:0},
+
+// ---- MACHINE LEARNING (20) ----
+{t:4,type:'mcq',q:'In classical programming, the input is data + rules, and the output is:',o:['Rules','Data','Answers','Labels'],c:2},
+{t:4,type:'tf',q:'In machine learning, the input is data + answers, and the output is rules.',c:true},
+{t:4,type:'mcq',q:'Which type of machine learning learns from labeled data?',o:['Unsupervised Learning','Supervised Learning','Reinforcement Learning','Self-Supervised Learning'],c:1},
+{t:4,type:'tf',q:'Unsupervised learning uses labeled input-output pairs to make predictions.',c:false},
+{t:4,type:'mcq',q:'Which type of ML learns through rewards and penalties via trial and error?',o:['Supervised Learning','Unsupervised Learning','Reinforcement Learning','Self-Supervised Learning'],c:2},
+{t:4,type:'tf',q:'Self-supervised learning predicts missing or future parts of data without manual labels.',c:true},
+{t:4,type:'mcq',q:'What does the acronym PEAS stand for?',o:['Performance, Environment, Actuators, Sensors','Process, Evaluation, Analysis, Score','Prediction, Estimation, Accuracy, Speed','Performance, Efficiency, Actuation, Sampling'],c:0},
+{t:4,type:'tf',q:'A "fully observable" environment means the agent\'s sensors detect all relevant aspects of the environment.',c:true},
+{t:4,type:'mcq',q:'Which term describes an environment that changes while the agent is still deciding what to do?',o:['Episodic','Deterministic','Dynamic','Static'],c:2},
+{t:4,type:'tf',q:'In a "deterministic" environment, the next state is fully determined by the current state and the agent\'s action.',c:true},
+{t:4,type:'mcq',q:'What does k-Fold Cross-Validation primarily help reduce?',o:['Model training time','Overfitting bias from a single train/test split','The number of features','The size of the dataset'],c:1},
+{t:4,type:'tf',q:'In a confusion matrix, a "False Negative" means the model predicted negative but the actual value was positive.',c:true},
+{t:4,type:'mcq',q:'What is the formula for Accuracy using a confusion matrix?',o:['TP / (TP+FP)','(TP+TN) / (TP+TN+FP+FN)','TP / (TP+FN)','FP / (FP+TN)'],c:1},
+{t:4,type:'tf',q:'Spam filtering is an example of a classification task in machine learning.',c:true},
+{t:4,type:'mcq',q:'Predicting gender from height/weight is an example of which ML type?',o:['Unsupervised Learning','Supervised Learning','Reinforcement Learning','Self-Supervised Learning'],c:1},
+{t:4,type:'tf',q:'Clustering customers by behavior without labeled outcomes is an example of supervised learning.',c:false},
+{t:4,type:'mcq',q:'What makes a machine "intelligent" according to the study guide\'s framing?',o:['It executes fixed instructions perfectly','It has the power of learning — improving performance from experience/data','It has a large amount of storage','It can run many programs at once'],c:1},
+{t:4,type:'tf',q:'A "rational agent" always does the "right" thing to maximize its performance measure.',c:true},
+{t:4,type:'mcq',q:'Which ML concept describes something that perceives its environment via sensors and acts via actuators?',o:['Confusion matrix','Agent','k-Fold','PEAS'],c:1},
+{t:4,type:'tf',q:'"Partially observable" environments are ones where sensors detect all relevant aspects with no information missing.',c:false},
 ];
 
-const fib = [
-  {q:"In Python, code blocks are defined by ________ instead of curly braces.", answer:"Indentation."},
-  {q:"The Arduino function that runs once at startup is ________(), while the function that runs repeatedly is ________().", answer:"setup() runs once; loop() runs repeatedly."},
-  {q:"An LDR's resistance ________ (increases/decreases) as light increases.", answer:"Decreases."},
-  {q:"Write the correct comparison (not assignment) to check if x equals 5 in C++.", answer:"x == 5"},
-  {q:"Name the two pins used by the HC-SR04 ultrasonic sensor to send and receive pulses.", answer:"Trig pin and Echo pin."},
-  {q:"What does analogWrite(pin, value) control, and what is the numeric range of value?", answer:"Controls PWM (pulse-width modulation) output; range is 0–255."},
-  {q:"In the OSI model, name the protocol commonly associated with Layer 7 that is lightweight and publish/subscribe based.", answer:"MQTT."},
-  {q:"What does the acronym PEAS stand for in the context of intelligent agents?", answer:"Performance measure, Environment, Actuators, Sensors."},
-  {q:"Give the formula for Accuracy using a confusion matrix (TP, TN, FP, FN).", answer:"Accuracy = (TP + TN) / (TP + TN + FP + FN)"},
-  {q:"What is the key difference between supervised and unsupervised learning?", answer:"Supervised learning uses labeled data (known input→output pairs); unsupervised learning finds patterns in unlabeled data with no known output."},
-];
+/* ============ STATE ============ */
+let current = 0;
+let answers = new Array(Q.length).fill(null); // stores chosen index (mcq) or bool (tf), null = unanswered
+let locked = new Array(Q.length).fill(false);
 
-const codeQs = [
-  {q:"What is wrong (if anything) with this code, and what will actually happen when it runs?",
-   code:`int ledPin = 13;
-void setup() { pinMode(ledPin, OUTPUT); }
-void loop() {
-  digitalWrite(ledPin, HIGH);
-  digitalWrite(ledPin, LOW);
-}`,
-   answer:"Missing delay() calls. The loop runs so fast that the LED toggles thousands of times per second — faster than the eye can register — so it appears dimly/constantly on rather than blinking."},
-  {q:"Identify the bug in this snippet and explain why it's a classic exam trap.",
-   code:`int x = 5;
-if (x = 10) {
-  Serial.println("x is ten");
-}`,
-   answer:"Uses = (assignment) instead of == (comparison). This assigns 10 to x and evaluates as true, so \"x is ten\" always prints regardless of x's original value."},
-  {q:"This code is meant to light an LED when an object is closer than 20cm. Will it work as intended? Explain your reasoning.",
-   code:`long duration = pulseIn(echoPin, HIGH);
-float distance = duration * 0.034 * 2;
-if (distance < 20) {
-  digitalWrite(13, HIGH);
-}`,
-   answer:"No — it multiplies by 2 instead of dividing. Correct formula: duration * 0.034 / 2. As written, distance is roughly 4x too large, causing incorrect trigger behavior."},
-];
+const startScreen = document.getElementById('startScreen');
+const quizScreen = document.getElementById('quizScreen');
+const resultScreen = document.getElementById('resultScreen');
 
-const essayQs = [
-  {q:"Explain why a DC motor cannot be driven directly from an Arduino digital pin the way an LED can, and what component solves this problem.",
-   answer:"Digital pins can only supply a small current (tens of mA); DC motors need far more current (and often different voltage). A driver like the L298N (H-bridge) sits between the Arduino and motor, using a low-current signal to switch a separate high-current supply — also enabling direction control."},
-  {q:"Compare TCP and UDP in terms of reliability and speed, and explain which would typically be preferred for a live video stream vs. a file download, and why.",
-   answer:"TCP is connection-oriented and reliable (acknowledges/retransmits) but has more overhead/latency. UDP is connectionless, faster, no delivery guarantee. File downloads need TCP (every byte matters). Live video streams typically prefer UDP (dropped frames are acceptable; low latency matters more)."},
-];
+document.getElementById('beginBtn').onclick = () => {
+  startScreen.classList.remove('active');
+  quizScreen.classList.add('active');
+  renderQuestion();
+};
+document.getElementById('endBtn').onclick = finishExam;
+document.getElementById('restartBtn').onclick = () => {
+  current = 0;
+  answers = new Array(Q.length).fill(null);
+  locked = new Array(Q.length).fill(false);
+  resultScreen.classList.remove('active');
+  startScreen.classList.add('active');
+};
+document.getElementById('prevBtn').onclick = () => { if(current>0){ current--; renderQuestion(); } };
+document.getElementById('nextBtn').onclick = () => {
+  if(current < Q.length - 1){ current++; renderQuestion(); }
+  else { finishExam(); }
+};
 
-/* ---------- STATE ---------- */
-let state = { mcq:{}, fib:{}, code:{}, essay:{} };
+function renderQuestion(){
+  const item = Q[current];
+  document.getElementById('qNumNow').textContent = current + 1;
+  document.getElementById('rulerFill').style.width = `${((current)/(Q.length-1))*100}%`;
+  document.getElementById('qTopic').textContent = T[item.t];
+  document.getElementById('qType').textContent = item.type === 'mcq' ? 'MCQ' : 'TRUE / FALSE';
+  document.getElementById('qText').textContent = item.q;
 
-function saveState(){ /* in-memory only, no localStorage per constraints */ }
+  const host = document.getElementById('optsHost');
+  host.innerHTML = '';
 
-/* ---------- RENDER ---------- */
-const mcqContainer = document.getElementById('mcqContainer');
-mcq.forEach((item, i) => {
-  const div = document.createElement('div');
-  div.className = 'q';
-  div.id = `mcq-${i}`;
-  div.innerHTML = `
-    <div class="qnum">Question ${i+1} of 15</div>
-    <div class="qtext">${item.q}</div>
-    <div class="opts">
-      ${item.opts.map((o,j)=>`
-        <label class="opt" data-idx="${j}">
-          <input type="radio" name="mcq${i}" value="${j}">
-          <span>${String.fromCharCode(97+j)}) ${o}</span>
-        </label>`).join('')}
-    </div>`;
-  mcqContainer.appendChild(div);
-});
-mcqContainer.addEventListener('change', e => {
-  if(e.target.type !== 'radio') return;
-  const [_, idx] = e.target.name.match(/mcq(\d+)/);
-  const i = parseInt(idx);
-  const chosen = parseInt(e.target.value);
-  state.mcq[i] = chosen;
-  const qdiv = document.getElementById(`mcq-${i}`);
-  qdiv.querySelectorAll('.opt').forEach(opt=>{
-    const j = parseInt(opt.dataset.idx);
-    opt.classList.remove('correct','incorrect');
-    if(j === mcq[i].correct) opt.classList.add('correct');
-    else if(j === chosen) opt.classList.add('incorrect');
-  });
-  qdiv.classList.remove('wrong','answered');
-  qdiv.classList.add(chosen === mcq[i].correct ? 'answered' : 'wrong');
-  updateScore();
-});
-
-function buildSelfCheckBlock(container, list, prefix, points){
-  list.forEach((item, i) => {
-    const div = document.createElement('div');
-    div.className = 'q';
-    div.id = `${prefix}-${i}`;
-    div.innerHTML = `
-      <div class="qnum">Question ${i+1} of ${list.length} &middot; ${points} pts</div>
-      <div class="qtext">${item.q}</div>
-      ${item.code ? `<pre><code>${item.code.replace(/</g,'&lt;')}</code></pre>` : ''}
-      <textarea placeholder="Type your answer..." id="${prefix}-input-${i}"></textarea>
-      <div class="btn-row">
-        <button class="action" onclick="reveal('${prefix}',${i})">Reveal Answer</button>
-      </div>
-      <div class="reveal" id="${prefix}-reveal-${i}"><b>Model answer:</b> ${item.answer}</div>
-      <div class="self-mark" id="${prefix}-mark-${i}" style="display:none;">
-        <button onclick="mark('${prefix}',${i},true,${points})">✓ Got it right</button>
-        <button onclick="mark('${prefix}',${i},false,${points})">✗ Missed it</button>
-      </div>`;
-    container.appendChild(div);
-  });
-}
-buildSelfCheckBlock(document.getElementById('fibContainer'), fib, 'fib', 2);
-buildSelfCheckBlock(document.getElementById('codeContainer'), codeQs, 'code', 3);
-buildSelfCheckBlock(document.getElementById('essayContainer'), essayQs, 'essay', 3);
-
-function reveal(prefix, i){
-  document.getElementById(`${prefix}-reveal-${i}`).classList.add('show');
-  document.getElementById(`${prefix}-mark-${i}`).style.display = 'flex';
-}
-function mark(prefix, i, correct, points){
-  const key = prefix === 'fib' ? 'fib' : prefix === 'code' ? 'code' : 'essay';
-  state[key][i] = correct ? points : 0;
-  const markDiv = document.getElementById(`${prefix}-mark-${i}`);
-  markDiv.querySelectorAll('button').forEach(b=>b.classList.remove('active-yes','active-no'));
-  markDiv.children[correct?0:1].classList.add(correct?'active-yes':'active-no');
-  const qdiv = document.getElementById(`${prefix}-${i}`);
-  qdiv.classList.remove('answered','wrong');
-  qdiv.classList.add(correct ? 'answered' : 'wrong');
-  updateScore();
-}
-
-/* ---------- SCORE ---------- */
-function updateScore(){
-  let total = 0;
-  Object.keys(state.mcq).forEach(i => { if(state.mcq[i] === mcq[i].correct) total += 1; });
-  Object.values(state.fib).forEach(v => total += v);
-  Object.values(state.code).forEach(v => total += v);
-  Object.values(state.essay).forEach(v => total += v);
-  document.getElementById('scoreVal').textContent = total;
-  document.getElementById('scoreFill').style.width = `${(total/50)*100}%`;
-  updateTrace();
-}
-
-function resetAll(){
-  state = { mcq:{}, fib:{}, code:{}, essay:{} };
-  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
-  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','incorrect'));
-  document.querySelectorAll('textarea').forEach(t=>t.value='');
-  document.querySelectorAll('.reveal').forEach(r=>r.classList.remove('show'));
-  document.querySelectorAll('.self-mark').forEach(s=>{s.style.display='none'; s.querySelectorAll('button').forEach(b=>b.classList.remove('active-yes','active-no'));});
-  document.querySelectorAll('.q').forEach(q=>q.classList.remove('answered','wrong'));
-  updateScore();
-}
-
-/* ---------- TRACE NAV ---------- */
-const sections = [
-  {id:'sectionA', label:'A · MCQ', total: mcq.length},
-  {id:'sectionB', label:'B · Fill-in', total: fib.length},
-  {id:'sectionC', label:'C · Debug', total: codeQs.length},
-  {id:'sectionD', label:'D · Essay', total: essayQs.length},
-];
-const track = document.getElementById('traceTrack');
-sections.forEach((s, idx) => {
-  const btn = document.createElement('button');
-  btn.className = 'trace-node';
-  btn.innerHTML = `<span class="trace-dot" id="dot-${s.id}"></span><span class="trace-label">${s.label}</span>`;
-  btn.onclick = () => document.getElementById(s.id).scrollIntoView({behavior:'smooth', block:'start'});
-  track.appendChild(btn);
-  if(idx < sections.length - 1){
-    const line = document.createElement('div');
-    line.className = 'trace-line';
-    line.id = `line-${s.id}`;
-    track.appendChild(line);
+  if(item.type === 'mcq'){
+    const wrap = document.createElement('div');
+    wrap.className = 'opts-mcq';
+    item.o.forEach((opt, i) => {
+      const el = document.createElement('div');
+      el.className = 'opt' + (locked[current] ? ' disabled' : '');
+      if(locked[current]){
+        if(i === item.c) el.classList.add('correct');
+        else if(i === answers[current]) el.classList.add('incorrect');
+      }
+      el.innerHTML = `<span class="tag">${String.fromCharCode(65+i)}</span><span>${opt}</span>`;
+      el.onclick = () => selectMcq(i);
+      wrap.appendChild(el);
+    });
+    host.appendChild(wrap);
+  } else {
+    const wrap = document.createElement('div');
+    wrap.className = 'opts-tf';
+    [true, false].forEach(val => {
+      const el = document.createElement('div');
+      el.className = 'tfbtn' + (locked[current] ? ' disabled' : '');
+      if(locked[current]){
+        if(val === item.c) el.classList.add('correct');
+        else if(val === answers[current]) el.classList.add('incorrect');
+      }
+      el.textContent = val ? 'TRUE' : 'FALSE';
+      el.onclick = () => selectTf(val);
+      wrap.appendChild(el);
+    });
+    host.appendChild(wrap);
   }
-});
-function updateTrace(){
-  const answeredCount = {
-    sectionA: Object.keys(state.mcq).length,
-    sectionB: Object.keys(state.fib).length,
-    sectionC: Object.keys(state.code).length,
-    sectionD: Object.keys(state.essay).length,
-  };
-  sections.forEach(s => {
-    const dot = document.getElementById(`dot-${s.id}`);
-    const done = answeredCount[s.id] >= s.total;
-    dot.classList.toggle('done', answeredCount[s.id] > 0);
-    dot.style.opacity = done ? '1' : (answeredCount[s.id] > 0 ? '0.7' : '1');
-    const line = document.getElementById(`line-${s.id}`);
-    if(line) line.classList.toggle('done', done);
+
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').textContent = current === Q.length - 1 ? 'Finish →' : 'Next →';
+}
+
+function selectMcq(i){
+  if(locked[current]) return;
+  answers[current] = i;
+  locked[current] = true;
+  renderQuestion();
+}
+function selectTf(v){
+  if(locked[current]) return;
+  answers[current] = v;
+  locked[current] = true;
+  renderQuestion();
+}
+
+function finishExam(){
+  quizScreen.classList.remove('active');
+  resultScreen.classList.add('active');
+
+  let score = 0;
+  const byTopic = T.map(() => ({correct:0, total:0}));
+  Q.forEach((item, i) => {
+    byTopic[item.t].total++;
+    const correct = item.type === 'mcq' ? answers[i] === item.c : answers[i] === item.c;
+    if(answers[i] !== null && correct){ score++; byTopic[item.t].correct++; }
+  });
+
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('scoreRing').style.setProperty('--pct', score);
+
+  const bd = document.getElementById('breakdown');
+  bd.innerHTML = '';
+  T.forEach((name, i) => {
+    const {correct, total} = byTopic[i];
+    const pct = Math.round((correct/total)*100);
+    const row = document.createElement('div');
+    row.className = 'bd-row';
+    row.innerHTML = `
+      <span class="bd-name">${name}</span>
+      <span class="bd-bar"><span class="bd-bar-fill" style="width:${pct}%"></span></span>
+      <span class="bd-score">${correct}/${total}</span>`;
+    bd.appendChild(row);
   });
 }
-updateScore();
+
+/* keyboard support */
+document.addEventListener('keydown', (e) => {
+  if(!quizScreen.classList.contains('active')) return;
+  const item = Q[current];
+  if(item.type === 'mcq' && ['1','2','3','4'].includes(e.key)){
+    const idx = parseInt(e.key) - 1;
+    if(idx < item.o.length) selectMcq(idx);
+  }
+  if(item.type === 'tf' && (e.key === 't' || e.key === 'T')) selectTf(true);
+  if(item.type === 'tf' && (e.key === 'f' || e.key === 'F')) selectTf(false);
+  if(e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+  if(e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+});
 </script>
 </body>
 </html>
